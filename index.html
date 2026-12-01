@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mistri Mitra</title>
+<style>
+:root{--bg:#fff;--sf:#f3f3f3;--tx:#000;--mut:#6b6b6b;--bd:#e5e5e5;--pri:#000;--on:#fff;--ac:#06c167;--rd:#e11900;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--sf:#1c1c1e;--tx:#fff;--mut:#a0a0a0;--bd:#2c2c2e;--pri:#fff;--on:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--sf:#1c1c1e;--tx:#fff;--mut:#a0a0a0;--bd:#2c2c2e;--pri:#fff;--on:#000;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:480px;margin:auto;padding-bottom:90px}
+h1{font-size:30px;margin:0 0 4px;letter-spacing:-.5px}h2{font-size:22px;margin:18px 0 10px}h3{margin:0}
+.pad{padding:18px}.mut{color:var(--mut);font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:16px;background:var(--pri);color:var(--on);font-weight:600;font-size:16px;font-family:inherit;margin-top:14px}
+.btn.alt{background:var(--sf);color:var(--tx)}.btn.sm{display:inline-block;width:auto;padding:9px 14px;font-size:14px;margin:6px 6px 0 0}
+input,select{width:100%;padding:15px;border-radius:12px;border:0;background:var(--sf);color:var(--tx);font-size:16px;font-family:inherit;margin-top:8px}
+.seg{display:flex;background:var(--sf);border-radius:12px;padding:4px;margin:14px 0}
+.seg button{flex:1;border:0;background:none;color:var(--mut);padding:11px;border-radius:9px;font-weight:600;font-size:15px;font-family:inherit}
+.seg .on{background:var(--bg);color:var(--tx);box-shadow:0 1px 4px #0002}
+.chips{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.chip{flex:none;text-align:center;background:var(--sf);border-radius:14px;padding:14px 12px;min-width:84px;font-size:13px}
+.chip.on{background:var(--pri);color:var(--on)}.chip span{display:block;font-size:26px;margin-bottom:4px}.chip.off{opacity:.45}
+.item{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--bd)}
+.av{width:52px;height:52px;border-radius:50%;background:var(--sf);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;flex:none}
+.grow{flex:1;min-width:0}.r{text-align:right}
+.pill{display:inline-block;font-size:12px;background:var(--sf);border-radius:20px;padding:3px 9px;margin:4px 4px 0 0}
+.card{background:var(--sf);border-radius:16px;padding:16px;margin-top:12px}
+.big{font-size:28px;font-weight:700}
+.st{font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px;color:#fff;background:#999}
+.st.Confirmed{background:#276ef1}.st.Done{background:var(--ac)}.st.Cancelled{background:var(--rd)}
+.hero{background:var(--pri);color:var(--on);padding:22px 18px 26px;border-radius:0 0 24px 24px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:var(--bg);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:10px 0;font-weight:600;font-size:12px;font-family:inherit}nav button b{display:block;font-size:22px}nav .on{color:var(--tx)}
+.err{color:var(--rd);font-size:14px;margin-top:8px;min-height:18px}
+.fab{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:20;display:flex;gap:6px}.fab button{border:0;border-radius:20px;padding:8px 12px;background:var(--sf);color:var(--tx);font-weight:600;font-size:13px;font-family:inherit;box-shadow:0 1px 6px #0003}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.2) rotate(-25deg);opacity:0}60%{transform:scale(1.2) rotate(8deg);opacity:1}100%{transform:none;opacity:1}}
+@keyframes fadeout{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0;visibility:hidden}}
+.up{animation:up .55s ease both}.pop{animation:pop .8s cubic-bezier(.2,.8,.3,1) both}
+.welcome{position:fixed;inset:0;z-index:50;background:var(--pri);color:var(--on);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:fadeout 1.8s ease forwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.pw{position:relative}.pw input{padding-right:54px}.eye{position:absolute;right:6px;top:calc(50% + 4px);transform:translateY(-50%);border:0;background:none;font-size:20px;padding:8px;color:var(--tx)}
+.pic{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--sf)}
+body.lime{--bg:#c8f03c;--tx:#111;--mut:#4d5a14;--sf:#fff;--bd:#b3d62f;--pri:#111;--on:#fff;color-scheme:light}
+.brand{padding:18px 18px 0;font-weight:800;font-size:18px;color:#111}.lhead{text-align:center;padding:4px 18px 0}.lhead h1{font-size:26px;margin:6px 0 4px}
+.mas{display:block;margin:6px auto 0;width:190px}.pup{transition:transform .15s ease}.lid{fill:#a9d11f;transform-box:fill-box;transform-origin:top;transform:scaleY(0);transition:transform .25s ease}.mas.shut .lid{transform:scaleY(1)}
+.acard{--bg:#fff;--sf:#f1f1ee;--tx:#111;--mut:#666;background:#fff;color:#111;border-radius:24px;padding:18px;margin:14px 14px 24px;box-shadow:0 8px 28px #0002}
+.otp{display:flex;gap:10px;justify-content:center;margin:16px 0}.otp input{width:56px;height:64px;text-align:center;font-size:26px;font-weight:700;padding:0;margin:0}
+.row2{display:flex;gap:8px}.row2 .btn{flex:1;text-align:center}.row2 .btn:disabled{opacity:.5}
+@keyframes shake{0%,100%{transform:none}20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}.shake{animation:shake .4s}
+
+:root{--acc:#ff6a1f}
+.hero{background:linear-gradient(135deg,#1c1b3a 0%,#3b2f77 60%,#6a3fc0 100%);color:#fff}
+.btn{background:var(--acc);color:#fff}.btn.alt{background:var(--sf);color:var(--tx)}
+nav .on{color:var(--acc)}
+.st.Pending{background:#f59e0b}
+.ahero{padding:22px 18px 22px;border-radius:0 0 30px 30px;background:linear-gradient(135deg,#1c1b3a,#3b2f77 55%,#7a3fd0);color:#fff;position:relative;overflow:hidden}
+.ahero:after{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:#ff6a1f66}
+.ahero>*{position:relative;z-index:1}
+.glass{background:#ffffff22;border-radius:14px;padding:10px 12px;flex:1}
+.tabs{display:flex;gap:8px;margin:16px 0 4px}.tabs button{flex:1;position:relative;border:0;border-radius:14px;padding:13px;background:var(--sf);color:var(--tx);font-weight:700;font-size:14px;font-family:inherit}.tabs .on{background:var(--acc);color:#fff}
+.badge{position:absolute;top:-7px;right:10px;background:#e11900;color:#fff;border-radius:20px;font-size:11px;padding:2px 7px}
+.fl{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px}.fl button{flex:none;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:20px;padding:7px 13px;font-size:13px;font-weight:600;font-family:inherit}.fl .on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.oc{background:var(--bg);border:1px solid var(--bd);border-left:6px solid #999;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 2px 10px #0000000f}
+.oc.Pending{border-left-color:#f59e0b}.oc.Confirmed,.oc.Accepted{border-left-color:#3b82f6}.oc.Done{border-left-color:#16a34a}.oc.Cancelled{border-left-color:#ef4444}
+.abs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ab{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:9px 12px;font-weight:600;font-size:13px;font-family:inherit;text-decoration:none;display:inline-block}
+.ab.p{background:var(--acc);border-color:var(--acc);color:#fff}.ab.d{color:#e11900}
+.fab.l{right:auto;left:10px}.stats{display:flex;gap:10px}.stats .card{flex:1;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.56.0/dist/umd/supabase.min.js"></script>
+<script>
+/* ====== YAHAN APNI SUPABASE DETAILS DAALEN ====== */
+const SUPABASE_URL="https://dkxyergihkdubdtisvui.supabase.co",SUPABASE_ANON_KEY="sb_publishable_Kwj4fcmmtZVNGnjFpTALTw_sV2TMgCg",ADMIN_EMAIL="admin@mistri.local";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+(()=>{const parse=p=>{const i=p.indexOf("/");return[p.slice(0,i),p.slice(i+1)]};
+ const doc=path=>({
+  async get(){const{data,error}=await sb.from("docs").select("data").eq("path",path).maybeSingle();if(error)throw error;return{data:()=>data?data.data:undefined}},
+  async set(v){const[c,i]=parse(path);const{error}=await sb.from("docs").upsert({path,coll:c,id:i,data:v,updated_at:new Date().toISOString()});if(error)throw error},
+  async update(f){const cur=(await this.get()).data();if(cur===undefined)throw new Error("missing");const{error}=await sb.from("docs").update({data:{...cur,...f},updated_at:new Date().toISOString()}).eq("path",path);if(error)throw error},
+  async delete(){const{error}=await sb.from("docs").delete().eq("path",path);if(error)throw error}});
+ const collection=name=>({onSnapshot(next,err){const load=async()=>{const{data,error}=await sb.from("docs").select("id,data").eq("coll",name);if(error){err&&err(error);return}next({docs:data.map(r=>({id:r.id,data:()=>r.data}))})};
+  load();sb.channel("c-"+name+"-"+Math.random().toString(36).slice(2)).on("postgres_changes",{event:"*",schema:"public",table:"docs",filter:"coll=eq."+name},load).subscribe()}});
+ window.claude={use:async n=>n==="db"?{doc,collection}:{id:async()=>((await sb.auth.getUser()).data.user||{}).id||null}};
+})();
+</script>
+<script>
+/* ====== SETTINGS: owner ka WhatsApp number yahan likhein (country code ke saath, bina + ke) ====== */
+const OWNER_WA="919310221341";
+const painters=[];
+/* Painters ke WhatsApp number (abhi dummy hain, asli number se badal dein) */
+const PWA={};
+const rates={"Plain Paint (Emulsion)":14,"Putty + Paint":22,"Texture / Design":38,"Exterior Weatherproof":26};
+const slots=["9 AM - 12 PM","12 PM - 3 PM","3 PM - 6 PM"];
+const mem={};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):(k in mem?mem[k]:d)}catch(e){return k in mem?mem[k]:d}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
+const sha=async s=>{try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("rs:"+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return "p:"+s}};
+let db=null,S={user:ls.get("rs_session",null),tab:"home",mode:"login",sel:null,step:0,f:{},err:"",allOrders:[],cust:0,workers:[],jobs:[],pend:null,msg:"",pv:null,ptab:"jobs",appr:{},role:"customer",fresh:true};
+let uid=null,uidP=Promise.resolve(null);
+try{uidP=claude.use("user").then(u=>u?u.id():null).then(i=>{uid=i;return i}).catch(()=>null);claude.use("db").then(d=>{db=d;watchAll();if(S.user&&S.user.admin)watch();sync()}).catch(()=>{})}catch(e){}
+function watch(){if(!db||S.watching)return;S.watching=1;watchJobs();
+ try{db.collection("orders").onSnapshot(s=>{S.allOrders=s.docs.flatMap(d=>((d.data()||{}).list||[]).map(o=>({...o,_uid:d.id,_id:o.oid}))).sort((a,b)=>b.ts-a.ts);if(S.user&&S.user.admin)render()},()=>{});
+ db.collection("customers").onSnapshot(s=>{S.custs=s.docs.flatMap(d=>((d.data()||{}).list||[]).map(m=>({...m,_uid:d.id})));S.cust=S.custs.length;if(S.user&&S.user.admin)render()},()=>{})}catch(e){}}
+const HELPLINE="+91 93102 21341",HELPLINE_TEL="+919310221341";
+let LANG=ls.get("rs_lang","hi"),THEME=ls.get("rs_theme","auto");
+const D=[
+["Wall painter book karein. Fixed rate, koi mol bhav nahin.","वॉल पेंटर बुक करें। फिक्स्ड रेट, कोई मोलभाव नहीं।","Book a wall painter. Fixed rates, no bargaining."],
+["Naya account","नया अकाउंट","New account"],
+["Poora naam","पूरा नाम","Full name"],
+["Mobile number (10 digit)","मोबाइल नंबर (10 अंक)","Mobile number (10 digits)"],
+["Mobile number / admin","मोबाइल नंबर / admin","Mobile number / admin"],
+['"Password"','"पासवर्ड"','"Password"'],
+["Account banayein","अकाउंट बनाएं","Create account"],
+["Number ya password galat hai.","नंबर या पासवर्ड गलत है।","Wrong number or password."],
+["Naam, 10 digit number aur kam se kam 6 akshar ka password bharein.","नाम, 10 अंक का नंबर और कम से कम 4 अक्षर का पासवर्ड भरें।","Enter your name, a 10-digit number and a password of at least 6 characters."],
+["Ye number pehle se registered hai.","यह नंबर पहले से रजिस्टर्ड है।","This number is already registered."],
+[">Login<",">लॉगिन<",">Login<"],
+["Namaste,","नमस्ते,","Hello,"],
+["Aaj kya karwana hai?","आज क्या करवाना है?","What do you need today?"],
+["Wall Paint","वॉल पेंट","Wall Paint"],["Carpenter","कारपेंटर","Carpenter"],["Electrician","इलेक्ट्रीशियन","Electrician"],["CCTV","सीसीटीवी","CCTV"],["PVC Panel","पीवीसी पैनल","PVC Panel"],
+["Baaki services jald aa rahi hain.","बाकी सेवाएं जल्द आ रही हैं।","More services coming soon."],
+["Painters aapke paas","आपके पास के पेंटर","Painters near you"],
+["Rate chart","रेट चार्ट","Rate chart"],
+[" saal ka anubhav"," साल का अनुभव"," yrs experience"],[" saal ·"," साल ·"," yrs ·"],[" kaam ·"," काम ·"," jobs ·"],
+["Poora shehar","पूरा शहर","Whole city"],
+[">Book<",">बुक करें<",">Book<"],
+["Verified","वेरिफ़ाइड","Verified"],
+["← Wapas","← वापस","← Back"],["← Peeche","← पीछे","← Back"],
+["Pura pata (address)","पूरा पता (address)","Full address"],
+["Area (sq ft)","क्षेत्रफल (sq ft)","Area (sq ft)"],
+["Fixed rate total","फिक्स्ड रेट कुल","Fixed-rate total"],
+["Aage badhein","आगे बढ़ें","Continue"],
+["Address, area aur date bharna zaroori hai.","पता, क्षेत्रफल और तारीख भरना ज़रूरी है।","Address, area and date are required."],
+[">Payment<",">पेमेंट<",">Payment<"],
+["Payment abhi demo hai. Asli paisa nahin katega.","पेमेंट अभी डेमो है। असली पैसे नहीं कटेंगे।","Payment is a demo for now. No real money is charged."],
+["Booking confirm karein","बुकिंग कन्फ़र्म करें","Confirm booking"],
+["Kaam ke baad Cash","काम के बाद कैश","Cash after work"],
+["</b>Home<","</b>होम<","</b>Home<"],["</b>Orders<","</b>ऑर्डर<","</b>Orders<"],["</b>Profile<","</b>प्रोफ़ाइल<","</b>Profile<"],
+[">Orders<",">ऑर्डर<",">Orders<"],[">Profile<",">प्रोफ़ाइल<",">Profile<"],[">Logout<",">लॉगआउट<",">Logout<"],
+["Meri Bookings","मेरी बुकिंग","My Bookings"],
+["Booking ho gayi!","बुकिंग हो गई!","Booking done!"],
+["Owner ko order mil gaya hai.","ऑनर को ऑर्डर मिल गया है।","The owner has received your order."],
+["Owner ko pakka bhejne ke liye neeche WhatsApp dabayein.","ऑनर को पक्का भेजने के लिए नीचे WhatsApp दबाएं।","Tap WhatsApp below to make sure the owner gets it."],
+["Owner ko bhejein","ऑनर को भेजें","Send to owner"],["Painter ko bhejein","पेंटर को भेजें","Send to painter"],
+["Abhi koi booking nahin.","अभी कोई बुकिंग नहीं।","No bookings yet."],
+["Admin panel","एडमिन पैनल","Admin panel"],["Owner dashboard","ऑनर डैशबोर्ड","Owner dashboard"],
+["Live orders sirf tab dikhenge jab ye page aapke claude.ai account mein khula ho.","लाइव ऑर्डर तभी दिखेंगे जब यह पेज आपके claude.ai अकाउंट में खुला हो।","Live orders show only when this page is open in your claude.ai account."],
+[">Customers<",">ग्राहक<",">Customers<"],[">Kamai<",">कमाई<",">Earnings<"],
+["Saare orders","सारे ऑर्डर","All orders"],
+[">Pending<",">प्रतीक्षा में<",">Pending<"],[">Confirmed<",">कन्फ़र्म<",">Confirmed<"],[">Done<",">पूरा हुआ<",">Done<"],[">Cancelled<",">रद्द<",">Cancelled<"],
+[">Confirm<",">कन्फ़र्म करें<",">Confirm<"],[">Kaam pura<",">काम पूरा<",">Done<"],[">Cancel<",">रद्द करें<",">Cancel<"],[">Call<",">कॉल<",">Call<"],
+["Abhi koi order nahin aaya.","अभी कोई ऑर्डर नहीं आया।","No orders yet."],
+[">Settings<",">सेटिंग्स<",">Settings<"],["Bhasha / Language","भाषा / Language","Language"],[">Theme<",">थीम<",">Theme<"],[">Light<",">लाइट<",">Light<"],[">Dark<",">डार्क<",">Dark<"],[">Auto<",">ऑटो<",">Auto<"],
+["Customer helpline","कस्टमर हेल्पलाइन","Customer helpline"],["Call karein","कॉल करें","Call now"],
+["Abhi koi painter list mein nahin hai. Jald hi jude jayenge.","अभी कोई पेंटर लिस्ट में नहीं है। जल्द ही जुड़ेंगे।","No painters are listed yet. They will join soon."],["Mistri Mitra mein swagat hai","मिस्त्री मित्र में स्वागत है","Welcome to Mistri Mitra"],["Photo lagayein","फ़ोटो लगाएं","Add photo"],["Referral:","रेफरल:","Referral:"],["Kul bookings","कुल बुकिंग","Total bookings"],["Meri jobs","मेरी जॉब","My jobs"],["Pura hue","पूरे हुए","Completed"],[">Jobs<",">जॉब<",">Jobs<"],["</b>Jobs<","</b>जॉब<","</b>Jobs<"],["</b>Painters<","</b>पेंटर<","</b>Painters<"],[">Painters<",">पेंटर<",">Painters<"],
+["Abhi koi job nahin. Jab koi customer aapko book karega, wo yahan dikhegi aur WhatsApp par bhi aayegi.","अभी कोई जॉब नहीं। जब कोई ग्राहक आपको बुक करेगा, वह यहाँ दिखेगी और WhatsApp पर भी आएगी।","No jobs yet. When a customer books you, it shows here and also reaches your WhatsApp."],
+["Photo, intro aur kaam ki photos jodein, tabhi customers aapko chunenge.","फ़ोटो, परिचय और काम की फ़ोटो जोड़ें, तभी ग्राहक आपको चुनेंगे।","Add a photo, intro and work photos so customers choose you."],
+[">Accept<",">स्वीकार करें<",">Accept<"],["Doosre painters ki profile dekhein","दूसरे पेंटरों की प्रोफ़ाइल देखें","See other painters profiles"],["(Aap)","(आप)","(You)"],
+["Abhi koi aur painter nahin hai.","अभी कोई और पेंटर नहीं है।","No other painters yet."],[" saal anubhav"," साल का अनुभव"," yrs experience"],["Abhi busy hain","अभी व्यस्त हैं","Busy right now"],["Book karein","बुक करें","Book now"],
+[">Kaam ki photos<",">काम की फ़ोटो<",">Work photos<"],["Meri jaankari","मेरी जानकारी","My details"],["Shehar / Area","शहर / इलाका","City / Area"],["Kitne saal ka anubhav","कितने साल का अनुभव","Years of experience"],
+["Apne baare mein 1-2 line","अपने बारे में 1-2 लाइन","About you (1-2 lines)"],["Save karein","सेव करें","Save"],["+ Kaam ki photo jodein","+ काम की फ़ोटो जोड़ें","+ Add work photo"],
+["Preview. Theek lage to Done dabayein.","प्रीव्यू। ठीक लगे तो Done दबाएं।","Preview. Tap Done if it looks good."],["✔ Done","✔ Done","✔ Done"],["Profile save ho gayi ✔","प्रोफ़ाइल सेव हो गई ✔","Profile saved ✔"],["% poori","% पूरी","% complete"],
+["Chaliye shuru karein!","चलिए शुरू करें!","Let us get started!"],["Wapas aaye? Login karein","वापस आए? लॉगिन करें","Welcome back? Log in"],["Aapki yaad aayi! 😊","आपकी याद आई! 😊","We missed you! 😊"],
+["Mobile verify karein","मोबाइल वेरिफ़ाई करें","Verify your mobile"],["OTP bheja gaya","OTP भेजा गया","OTP sent to"],["Demo OTP:","डेमो OTP:","Demo OTP:"],["Resend OTP ›","OTP दोबारा भेजें ›","Resend OTP ›"],["Dobara bhejein","दोबारा भेजें","Resend in"],["Verify karein","वेरिफ़ाई करें","Verify"],
+["OTP galat hai. Dobara try karein.","OTP गलत है। दोबारा कोशिश करें।","Wrong OTP. Please try again."],["Naya OTP bheja gaya (demo: 1234).","नया OTP भेजा गया (डेमो: 1234)।","New OTP sent (demo: 1234)."],
+["Ab tak ki kamai","अब तक की कमाई","Total earnings"],["painter request baaki hain ›","पेंटर रिक्वेस्ट बाकी हैं ›","painter requests waiting ›"],[">Sab<",">सब<",">All<"],
+[">Users<",">यूज़र्स<",">Users<"],[">Kul users<",">कुल यूज़र्स<",">Total users<"],
+["Kaam karwana hai","काम करवाना है","I need work done"],["Kaam karna hai (Painter)","काम करना है (पेंटर)","I am a painter"],
+["Referral code (optional)","रेफरल कोड (वैकल्पिक)","Referral code (optional)"],["Naya painter","नया पेंटर","New painter"],[">Busy<",">व्यस्त<",">Busy<"],
+["Painter profile","पेंटर प्रोफ़ाइल","Painter profile"],["Verification pending","वेरिफ़िकेशन बाकी","Verification pending"],
+["Aap customers ko list mein dikh rahe hain.","आप ग्राहकों को लिस्ट में दिख रहे हैं।","You are visible to customers."],
+["Owner approve karega tab aap list mein aayenge.","ओनर अप्रूव करेगा तब आप लिस्ट में आएंगे।","You will appear in the list once the owner approves."],
+["Available hain?","उपलब्ध हैं?","Are you available?"],["Customers book kar sakte hain","ग्राहक बुक कर सकते हैं","Customers can book you"],["Abhi busy","अभी व्यस्त","Busy right now"],
+["Busy karein","व्यस्त करें","Set busy"],["Available karein","उपलब्ध करें","Set available"],["Naye jobs","नए जॉब","New jobs"],
+["Booking aate hi job ki detail aapke WhatsApp par aayegi.","बुकिंग आते ही जॉब की डिटेल आपके WhatsApp पर आएगी।","Job details reach your WhatsApp as soon as a booking comes."],
+["Meri kaam ki photos","मेरे काम की फ़ोटो","My work photos"],["Painter requests","पेंटर रिक्वेस्ट","Painter requests"],
+[">Approved<",">अप्रूव्ड<",">Approved<"],[">Approve<",">अप्रूव करें<",">Approve<"],[">Hatayein<",">हटाएं<",">Remove<"],
+["Abhi koi painter request nahin.","अभी कोई पेंटर रिक्वेस्ट नहीं।","No painter requests yet."],[">Painter WA<",">पेंटर WhatsApp<",">Painter WhatsApp<"],
+["Aapki rating:","आपकी रेटिंग:","Your rating:"],["Kaam hua? Rating dein:","काम हुआ? रेटिंग दें:","Work done? Rate it:"],
+["Rating kaam pura hone ke baad milegi. Status:","रेटिंग काम पूरा होने के बाद मिलेगी। स्टेटस:","Rating opens after the work is done. Status:"],
+["Pehle ki photo","पहले की फ़ोटो","Before photo"],["Baad ki photo","बाद की फ़ोटो","After photo"]
+].sort((a,b)=>b[0].length-a[0].length);
+const tr=h=>{const i=LANG==="hi"?1:2;for(const d of D)h=h.split(d[0]).join(d[i]);return h};
+function applyTheme(){const r=document.documentElement;if(THEME==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME)}
+function setLang(l){LANG=l;ls.set("rs_lang",l);render()}
+function toggleLang(){setLang(LANG==="hi"?"en":"hi")}
+function setTheme(t){THEME=t;ls.set("rs_theme",t);render()}
+function route(){if(!S.user)return S.otp?"otp":(S.mode==="reg"?"register":"login");const u=S.user;if(S.set)return "app-settings";if(u.admin)return "a-"+(S.at||"orders");if(u.role==="painter")return S.pv?"p-view":"p-"+(S.ptab||"jobs");if(S.sel)return S.step===1?"pay":"book";if(S.pv)return "view";return S.tab==="orders"?"orders":S.tab==="me"?"me":"home"}
+const ROOTS=["home","p-jobs","a-orders","login"];
+function goHome(){const u=S.user;if(!u)return;if(u.admin)set({at:"orders"});else if(u.role==="painter")set({ptab:"jobs",pv:null});else set({tab:"home",sel:null,step:0,pv:null})}
+function appBack(){if((S.pushed||0)>0)history.back();else goHome()}
+function fab(){return `<div class="fab">${S.user&&!S.user.admin?`<button onclick="goHome()">🏠</button>`:""}<button onclick="toggleLang()">${LANG==="hi"?"English":"हिंदी"}</button><button onclick="set({set:true})">⚙️</button></div>`}
+function syncHash(){try{const r=route();if(location.hash.slice(1)===r)return;if(!S.hinit){S.hinit=1;location.replace("#"+r);return}if(S.rep){S.rep=0;location.replace("#"+r);return}S.hp=1;S.pushed=(S.pushed||0)+1;location.hash=r}catch(e){}}
+function goHash(){if(S.hp){S.hp=0;return}const h=location.hash.slice(1);if(h===route())return;S.pushed=Math.max(0,(S.pushed||0)-1);
+ if(!S.user){if(h==="register")Object.assign(S,{mode:"reg",otp:false});else if(h==="otp"&&S.pendReg)S.otp=true;else Object.assign(S,{mode:"login",otp:false});S.rep=1;render();return}
+ if(h==="book"&&S.sel){S.step=0;S.rep=1;render();return}
+ const m={home:{tab:"home"},orders:{tab:"orders"},me:{tab:"me"},"app-settings":{set:true},"p-jobs":{ptab:"jobs"},"p-dir":{ptab:"dir"},"p-me":{ptab:"me"},"a-orders":{at:"orders"},"a-painters":{at:"painters"},"a-users":{at:"users"}};
+ Object.assign(S,{sel:null,step:0,pv:null,set:false,view:null,edit:false},m[h]||{});S.err="";S.rep=1;render()}
+addEventListener("hashchange",goHash);
+function settingsView(){
+ const b=(on,fn,l)=>`<button class="${on?"on":""}" onclick="${fn}">${l}</button>`;
+ return `<div class="pad"><button class="btn sm alt" onclick="set({set:false})">← Wapas</button><h1 style="margin-top:12px">Settings</h1>
+ <h2>Bhasha / Language</h2><div class="seg">${b(LANG==="hi","setLang('hi')","हिंदी")}${b(LANG==="en","setLang('en')","English")}</div>
+ <h2>Theme</h2><div class="seg">${b(THEME==="light","setTheme('light')","Light")}${b(THEME==="dark","setTheme('dark')","Dark")}${b(THEME==="auto","setTheme('auto')","Auto")}</div>
+ <h2>Customer helpline</h2><div class="card"><div class="big">${HELPLINE}</div><a class="btn" style="text-decoration:none;text-align:center" href="tel:${HELPLINE_TEL}">Call karein</a></div></div>`;
+}
+const $=id=>document.getElementById(id);
+function set(o){if(!("set" in o))S.set=false;if(o.mode)S.keep=null;Object.assign(S,o);render()}
+
+const pw=n=>PWA[n]||(()=>{const w=S.workers.find(x=>x.name===n);return w?"91"+w.phone:OWNER_WA})();
+function soft(){const a=document.activeElement;if(!a||!/INPUT|SELECT|TEXTAREA/.test(a.tagName))render()}
+function watchAll(){if(!db||S.wa)return;S.wa=1;try{
+ db.collection("workers").onSnapshot(x=>{S.workers=x.docs.flatMap(d=>{const v=d.data()||{};return Array.isArray(v.list)?v.list.map(m=>({...m,_uid:d.id})):[]});soft()},()=>{});
+ db.collection("approvals").onSnapshot(x=>{S.appr={};x.docs.forEach(d=>{S.appr[d.id]=1});soft()},()=>{})}catch(e){}}
+async function sync(){await uidP;if(!db||!uid||!S.user||S.user.admin)return;try{
+ if(S.user.role!=="painter")cMerge({name:S.user.name,ref:S.user.ref||"",pic:ls.get("rs_pic_"+S.user.id,""),ts:Date.now()},1);if(S.user.role==="painter"){watchJobs();const w=W();await wMerge({name:S.user.name,skill:w.skill,avail:w.avail!==false,pic:ls.get("rs_pic_"+S.user.id,""),about:w.about||"",city:w.city||"",exp:w.exp||"",photos:w.photos||[],ts:Date.now()},1)}
+ else{const sn=await db.doc("orders/"+uid).get(),l=(sn.data()||{}).list||[],k="rs_orders_"+S.user.id,m=ls.get(k,[]);m.forEach(o=>{const x=l.find(y=>y.oid===o.oid);if(x){o.status=x.status;if(x.rating)o.rating=x.rating}});for(const o of m){try{const j=(await db.doc("jobs/"+o.oid).get()).data();if(j&&j.status&&(o.status==="Pending"||j.status==="Done"))o.status=j.status}catch(e){}}ls.set(k,m);soft()}}catch(e){}}
+function setRole(r){S.keep={n:($("a_name")||{}).value,i:$("a_id").value,p:$("a_pw").value,r:($("a_ref")||{}).value};S.role=r;render()}
+function plist(){const ws=S.workers.filter(w=>S.appr[w.phone]).map(w=>({pic:w.pic,id:"w_"+w.phone,name:w.name,neu:1,rating:"New",area:w.city||w.skill,skill:w.skill,city:w.city,exp:w.exp,about:w.about,photos:w.photos,uid:w.phone,tags:[w.skill],busy:w.avail===false}));return painters.concat(ws)}
+function W(){return ls.get("rs_w_"+S.user.id,{skill:"Interior",avail:true,photos:[]})}
+function shrink(f,cb,mx){const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,(mx||400)/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.6))};im.src=rd.result};rd.readAsDataURL(f)}
+function toggleAvail(){const w=W();w.avail=!w.avail;ls.set("rs_w_"+S.user.id,w);render();wMerge({avail:w.avail});}
+function picBlock(){const p=ls.get("rs_pic_"+S.user.id,"");return `<div style="text-align:center;margin-bottom:6px">${p?`<img class="pic" style="width:96px;height:96px" src="${p}">`:`<div class="av pic" style="width:96px;height:96px;margin:auto;font-size:36px">${E((S.user.name||"?")[0])}</div>`}<div><label class="btn sm alt" style="margin-top:10px">📷 Photo lagayein<input type="file" accept="image/*" style="display:none" onchange="setPic(this)"></label></div></div>${pendBox("pic")}`}
+function setPic(el){const f=el.files[0];if(!f)return;shrink(f,d=>{S.pend={k:"pic",d};render()},160)}
+function addPhoto(el){const f=el.files[0];if(!f)return;shrink(f,d=>{S.pend={k:"work",d};render()},320)}
+function pendBox(k){if(!S.pend||S.pend.k!==k)return"";return `<div class="card"><div class="mut">Preview. Theek lage to Done dabayein.</div><img src="${S.pend.d}" style="width:100%;border-radius:12px;margin-top:8px"><button class="btn" onclick="okPend()">✔ Done</button><button class="btn alt" onclick="S.pend=null;render()">Cancel</button></div>`}
+async function okPend(){const P=S.pend;S.pend=null;if(!P)return;
+ if(P.k==="pic"){ls.set("rs_pic_"+S.user.id,P.d);render();await (S.user.role==="painter"?wMerge({pic:P.d}):cMerge({pic:P.d}));}
+ else{const w=W();w.photos=[P.d].concat(w.photos||[]).slice(0,6);ls.set("rs_w_"+S.user.id,w);render();await wMerge({photos:w.photos});}}
+function pct(){const w=W(),p=ls.get("rs_pic_"+S.user.id,"");return [p,w.about,w.city,w.exp,(w.photos||[]).length].filter(Boolean).length*20}
+function saveProfile(){const w=W();w.city=$("p_city").value.trim();w.exp=$("p_exp").value.trim();w.about=$("p_about").value.trim();ls.set("rs_w_"+S.user.id,w);S.msg="Profile save ho gayi ✔";render();setTimeout(()=>{S.msg="";soft()},2200);wMerge({city:w.city,exp:w.exp,about:w.about})}
+function watchJobs(){if(!db||S.wj)return;S.wj=1;try{db.collection("jobs").onSnapshot(x=>{S.jobs=x.docs.map(d=>({...d.data(),_id:d.id}));soft()},()=>{})}catch(e){}}
+function myJobs(){return S.jobs.filter(j=>j.painterUid===S.user.id).sort((a,b)=>b.ts-a.ts)}
+async function jobSt(oid,status){try{await db.doc("jobs/"+oid).update({status})}catch(e){alert("Update nahin ho paya.")}}
+function showP(id){set({pv:plist().find(p=>String(p.id)===String(id))})}
+const avH=(pic,n,sz)=>pic?`<img class="av" src="${pic}" style="object-fit:cover">`:`<div class="av">${E((n||"?")[0])}</div>`;
+function pNav(){const t=S.ptab||"jobs",b=(k,i,l)=>`<button class="${t===k?"on":""}" onclick="set({ptab:'${k}',pv:null})"><b>${i}</b>${l}</button>`;return `<nav>${b("jobs","🧰","Jobs")}${b("dir","👷","Painters")}${b("me","👤","Profile")}</nav>`}
+function pBody(){return S.pv?detailView():(S.ptab==="dir"?dirView():S.ptab==="me"?pView():jobsView())}
+const jobCard=j=>`<div class="card"><div class="item" style="border:0;padding:0">${avH(j.pic,j.cname)}<div class="grow"><b>${E(j.cname)}</b><div class="mut">${E(j.date)} · ${E(j.slot)}</div></div><span class="st ${E(j.status)}">${E(j.status)}</span></div><div style="margin-top:8px">${E(j.type)} · ${j.sqft} sq ft</div><div class="mut">📍 ${E(j.addr)}</div><div class="big" style="font-size:20px;margin-top:4px">${inr(j.total)}</div><div><a class="btn sm" style="text-decoration:none" href="tel:${E(j.phone)}">Call</a><a class="btn sm alt" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/91${E(j.phone)}">WhatsApp</a>${j.status==="Pending"?`<button class="btn sm alt" onclick="jobSt('${E(j.oid)}','Confirmed')">Accept</button>`:""}${j.status!=="Done"&&j.status!=="Cancelled"?`<button class="btn sm alt" onclick="jobSt('${E(j.oid)}','Done')">Kaam pura</button>`:""}</div></div>`;
+function bar(pb){return `<div style="height:8px;background:var(--bd);border-radius:8px;margin-top:10px"><div style="height:8px;width:${pb}%;background:var(--ac);border-radius:8px"></div></div>`}
+function jobsView(){const J=myJobs(),d=J.filter(j=>j.status==="Done").length,pb=pct();
+ return `<div class="hero"><div style="opacity:.7">Namaste,</div><h1>${E(S.user.name)}</h1><div class="stats" style="margin-top:12px"><div class="card" style="background:#8884;margin:0"><div style="opacity:.8;font-size:13px">Jobs</div><div class="big">${J.length}</div></div><div class="card" style="background:#8884;margin:0"><div style="opacity:.8;font-size:13px">Pura hue</div><div class="big">${d}</div></div></div></div>
+ <div class="pad">${pb<100?`<div class="card" onclick="set({ptab:'me'})"><b>Profile ${pb}% poori</b><div class="mut">Photo, intro aur kaam ki photos jodein, tabhi customers aapko chunenge.</div>${bar(pb)}</div>`:""}
+ <h2>Meri jobs</h2>${J.length?J.map(jobCard).join(""):`<div class="card mut">Abhi koi job nahin. Jab koi customer aapko book karega, wo yahan dikhegi aur WhatsApp par bhi aayegi.</div>`}</div>`}
+function dirView(){const l=plist();return `<div class="pad"><h1>Painters</h1><div class="mut">Doosre painters ki profile dekhein</div>${l.length?l.map(p=>`<div class="item" onclick="showP('${E(p.id)}')">${avH(p.pic,p.name)}<div class="grow"><b>${E(p.name)}</b>${p.uid&&p.uid===S.user.id?" (Aap)":""}<div class="mut">${E(p.skill||"")}${p.city?" · "+E(p.city):""}</div></div>›</div>`).join(""):`<div class="mut" style="margin-top:12px">Abhi koi aur painter nahin hai.</div>`}</div>`}
+function detailView(){const p=S.pv,me=S.user.role==="painter";
+ return `<div class="pad"><button class="btn sm alt" onclick="set({pv:null})">← Wapas</button><div style="text-align:center;margin-top:10px">${p.pic?`<img class="pic" style="width:110px;height:110px" src="${p.pic}">`:`<div class="av pic" style="width:110px;height:110px;margin:auto;font-size:40px">${E((p.name||"?")[0])}</div>`}<h1 style="margin-top:10px">${E(p.name)}</h1><div><span class="pill">${E(p.skill||"")}</span>${p.city?`<span class="pill">📍 ${E(p.city)}</span>`:""}${p.exp?`<span class="pill">${E(p.exp)} saal anubhav</span>`:""}<span class="pill">✔ Verified</span></div></div>
+ ${p.about?`<div class="card">${E(p.about)}</div>`:""}${(p.photos||[]).length?`<h2>Kaam ki photos</h2><div class="grid">${p.photos.map(x=>`<img src="${x}">`).join("")}</div>`:""}
+ ${me?"":(p.busy?`<div class="card mut">Abhi busy hain</div>`:`<button class="btn" onclick="pick('${E(p.id)}')">Book karein</button>`)}</div>`}
+function pView(){const w=W(),ok=!!S.appr[S.user.id],pb=pct();
+ return `<div class="pad">${picBlock()}
+ <div class="card"><div class="item" style="border:0;padding:0"><div class="grow"><b>${E(w.skill)}</b><div class="mut">Profile ${pb}% poori</div></div><span class="st ${ok?"Done":""}">${ok?"Verified":"Verification pending"}</span></div>${bar(pb)}<div class="mut" style="margin-top:8px">${ok?"Aap customers ko list mein dikh rahe hain.":"Owner approve karega tab aap list mein aayenge."}</div></div>
+ <h2>Meri jaankari</h2><input id="p_city" placeholder="Shehar / Area" value="${E(w.city||"")}"><input id="p_exp" type="number" placeholder="Kitne saal ka anubhav" value="${E(w.exp||"")}"><input id="p_about" placeholder="Apne baare mein 1-2 line" value="${E(w.about||"")}"><button class="btn" onclick="saveProfile()">Save karein</button>${S.msg?`<div style="margin-top:10px;color:var(--ac);font-weight:600">${E(S.msg)}</div>`:""}
+ <div class="card"><div class="item" style="border:0;padding:0"><div class="grow"><b>Available hain?</b><div class="mut">${w.avail?"Customers book kar sakte hain":"Abhi busy"}</div></div><button class="btn sm" onclick="toggleAvail()">${w.avail?"Busy karein":"Available karein"}</button></div></div>
+ <h2>Meri kaam ki photos</h2><label class="btn alt" style="text-align:center">+ Kaam ki photo jodein<input type="file" accept="image/*" style="display:none" onchange="addPhoto(this)"></label>${pendBox("work")}<div class="grid">${(w.photos||[]).map(x=>`<img src="${x}">`).join("")}</div>
+ <button class="btn alt" onclick="set({set:true})">⚙️ Settings</button><button class="btn alt" onclick="logout()">Logout</button></div>`}
+function ordExtra(o){
+ const rt=o.status==="Done"?(o.rating?`<div style="margin-top:8px">Aapki rating: ${"⭐".repeat(o.rating)}</div>`:`<div class="mut" style="margin-top:8px">Kaam hua? Rating dein:</div><div>${[1,2,3,4,5].map(n=>`<button class="btn sm alt" onclick="rate('${E(o.oid)}',${n})">${n}⭐</button>`).join("")}</div>`):`<div class="mut" style="margin-top:8px">Rating kaam pura hone ke baad milegi. Status: ${E(o.status||"Pending")}</div>`;
+ const ph=k=>o[k]?`<img src="${o[k]}" style="width:100%;border-radius:10px">`:`<label class="btn sm alt" style="margin:0;text-align:center">+ ${k==="before"?"Pehle ki photo":"Baad ki photo"}<input type="file" accept="image/*" style="display:none" onchange="oPhoto('${E(o.oid)}','${k}',this)"></label>`;
+ return rt+`<div class="grid" style="grid-template-columns:1fr 1fr">${ph("before")}${ph("after")}</div>`}
+async function rate(oid,n){const k="rs_orders_"+S.user.id,l=ls.get(k,[]);l.forEach(o=>{if(o.oid===oid)o.rating=n});ls.set(k,l);render();await uidP;if(db&&uid)try{const d=db.doc("orders/"+uid),sn=await d.get(),m=(sn.data()||{}).list||[];m.forEach(o=>{if(o.oid===oid)o.rating=n});await d.set({list:m})}catch(e){}}
+function oPhoto(oid,kind,el){const f=el.files[0];if(!f)return;shrink(f,d=>{const k="rs_orders_"+S.user.id,l=ls.get(k,[]);l.forEach(o=>{if(o.oid===oid)o[kind]=d});ls.set(k,l);render()})}
+async function appr(id,on){try{const d=db.doc("approvals/"+id);if(on)await d.set({ok:1,ts:Date.now()});else await d.delete()}catch(e){alert("Update nahin ho paya.")}}
+
+function eye(){const i=$("a_pw"),on=i.type==="password";i.type=on?"text":"password";$("eye").textContent=on?"🙈":"👁"}
+function welcomeV(){return `<div class="welcome"><div class="pop" style="font-size:72px">🎨</div><h1 class="up" style="animation-delay:.3s;margin-top:12px">Namaste, ${E(S.welcome)}</h1><div class="up" style="animation-delay:.5s;opacity:.8">Mistri Mitra mein swagat hai</div></div>`}
+
+const DEMO_OTP="1234";
+const mascotSvg=P=>`<svg id="mas" class="mas ${P}" viewBox="0 0 200 110" aria-hidden="true"><g stroke="#111" stroke-width="5" stroke-linecap="round" fill="none"><path d="M38 18 Q62 6 90 20"/><path d="M110 20 Q138 6 162 18"/></g><circle cx="65" cy="62" r="34" fill="#fff"/><circle cx="135" cy="62" r="34" fill="#fff"/><g id="pl" class="pup"><circle cx="65" cy="62" r="14" fill="#111"/><circle cx="60" cy="56" r="4" fill="#fff"/></g><g id="pr" class="pup"><circle cx="135" cy="62" r="14" fill="#111"/><circle cx="130" cy="56" r="4" fill="#fff"/></g><clipPath id="cl"><circle cx="65" cy="62" r="34"/></clipPath><clipPath id="cr"><circle cx="135" cy="62" r="34"/></clipPath><g clip-path="url(#cl)"><rect class="lid" x="30" y="27" width="70" height="70"/></g><g clip-path="url(#cr)"><rect class="lid" x="100" y="27" width="70" height="70"/></g></svg>`;
+function look(x,y){const l=$("pl"),q=$("pr");if(l&&q)l.style.transform=q.style.transform="translate("+x+"px,"+y+"px)"}
+function track(t){if(!t||!t.id)return;const m=$("mas");
+ if(/^o\d$/.test(t.id)){look(-16+32*(+t.id[1]/3),6);return}
+ if(t.id[0]!=="a")return;
+ if(m)m.classList.toggle("shut",t.id==="a_pw"&&t.type==="password");
+ if(t.id==="a_pw"){look(0,6);return}
+ look(-16+32*Math.min((t.value||"").length,18)/18,5)}
+document.addEventListener("focusin",e=>track(e.target));
+document.addEventListener("input",e=>track(e.target));
+document.addEventListener("focusout",()=>setTimeout(()=>{const m=$("mas");if(m)m.classList.remove("shut");look(0,0)},0));
+document.addEventListener("visibilitychange",()=>{if(document.hidden||S.user)return;const t=$("mtxt");if(!t)return;const o=t.textContent;t.textContent=tr("Aapki yaad aayi! 😊");setTimeout(()=>{const t2=$("mtxt");if(t2)t2.textContent=o},1800)});
+const otpLeft=()=>Math.max(0,30-Math.floor((Date.now()-(S.otpT||0))/1000));
+setInterval(()=>{const e=$("rs");if(!e)return;const l=otpLeft();e.textContent=tr(l>0?"Dobara bhejein":"Resend OTP ›")+(l>0?" "+l+"s":"");e.disabled=l>0},1000);
+function otpView(){const ph=S.pendReg?S.pendReg.id:"",l=otpLeft();
+ return `<div class="brand">🎨 Mistri Mitra</div><div class="lhead">${mascotSvg("")}<h1 id="mtxt">Mobile verify karein</h1></div>
+ <div class="acard ${S.shk?"shake":""}"><div class="mut">OTP bheja gaya</div><b>+91 ${E(ph.slice(0,2))}XXXXXX${E(ph.slice(-2))}</b>
+ <div class="otp">${[0,1,2,3].map(i=>`<input id="o${i}" inputmode="numeric" maxlength="1" autocomplete="one-time-code" oninput="otpIn(this,${i})" onkeydown="otpKey(event,${i})" onpaste="otpPaste(event)">`).join("")}</div>
+ <span class="pill">Demo OTP: ${DEMO_OTP}</span><div class="err">${E(S.err)}</div>
+ <div class="row2"><button class="btn alt" id="rs" onclick="otpResend()" ${l>0?"disabled":""}>${l>0?"Dobara bhejein "+l+"s":"Resend OTP ›"}</button><button class="btn" onclick="otpVerify()">Verify karein</button></div>
+ <button class="btn alt" onclick="set({otp:false,err:''})">← Wapas</button></div>`}
+function otpIn(el,i){el.value=el.value.replace(/\D/g,"").slice(-1);if(el.value&&i<3)$("o"+(i+1)).focus()}
+function otpKey(ev,i){if(ev.key==="Backspace"&&!ev.target.value&&i>0)$("o"+(i-1)).focus()}
+function otpPaste(ev){const t=((ev.clipboardData||window.clipboardData).getData("text")||"").replace(/\D/g,"").slice(0,4);if(!t)return;ev.preventDefault();[0,1,2,3].forEach(i=>{$("o"+i).value=t[i]||""});$("o"+Math.min(t.length,3)).focus()}
+async function otpVerify(){const c=[0,1,2,3].map(i=>$("o"+i).value).join("");if(c!==DEMO_OTP){set({err:"OTP galat hai. Dobara try karein.",shk:1});return}S.otp=false;await finishReg()}
+function otpResend(){if(otpLeft()>0)return;S.otpT=Date.now();set({err:"Naya OTP bheja gaya (demo: 1234)."})}
+async function wMerge(f,keep){await uidP;if(!db||!uid||!S.user)return;try{const d=db.doc("workers/"+uid),sn=await d.get(),l=((sn.data()||{}).list||[]);let m=l.find(x=>x.phone===S.user.id);if(m&&keep)return;if(!m){m={phone:S.user.id};l.push(m)}Object.assign(m,f);await d.set({list:l})}catch(e){}}
+async function cMerge(f,keep){await uidP;if(!db||!uid||!S.user)return;try{const d=db.doc("customers/"+uid),sn=await d.get(),l=((sn.data()||{}).list||[]);let m=l.find(x=>x.phone===S.user.id);if(m&&keep)return;if(!m){m={phone:S.user.id};l.push(m)}Object.assign(m,f);await d.set({list:l})}catch(e){}}
+function render(){render0();syncHash()}
+function render0(){
+ const a=$("app");
+ applyTheme();document.body.classList.toggle("lime",!S.user);if(!S.user){a.innerHTML=tr(S.otp?otpView():authView())+fab();S.fresh=false;S.shk=0;return}
+ const u=S.user;
+ let h=S.set?settingsView():u.admin?adminView():u.role==="painter"?pBody():S.tab==="orders"?ordersView():S.tab==="me"?meView():S.sel?bookView():S.pv?detailView():homeView();
+ if(u.role==="painter"&&!u.admin)h+=pNav();else if(!u.admin)h+=`<nav><button class="${S.tab==="home"?"on":""}" onclick="set({tab:'home',sel:null,step:0,pv:null})"><b>🏠</b>Home</button><button class="${S.tab==="orders"?"on":""}" onclick="set({tab:'orders'});sync()"><b>🧾</b>Orders</button><button class="${S.tab==="me"?"on":""}" onclick="set({tab:'me'})"><b>👤</b>Profile</button></nav>`;
+ a.innerHTML=tr(h+(S.welcome?welcomeV():""))+fab();if(S.sel&&S.step===0&&!u.admin&&S.tab==="home")calc();
+}
+/* ---------- AUTH ---------- */
+function authView(){
+ const reg=S.mode==="reg",K=S.keep||{},A=S.fresh?"up":"",P=S.fresh?"pop":"";
+ return `<div class="brand">🎨 Mistri Mitra</div><div class="lhead">${mascotSvg(P)}<h1 id="mtxt">${reg?"Chaliye shuru karein!":"Wapas aaye? Login karein"}</h1><div class="mut">Wall painter book karein. Fixed rate, koi mol bhav nahin.</div></div>
+ <div class="acard ${A}" style="animation-delay:.25s"><div class="seg"><button class="${!reg?"on":""}" onclick="set({mode:'login',err:''})">Login</button><button class="${reg?"on":""}" onclick="set({mode:'reg',err:''})">Naya account</button></div>
+ ${reg?`<div class="seg"><button class="${S.role!=="painter"?"on":""}" onclick="setRole('customer')">Kaam karwana hai</button><button class="${S.role==="painter"?"on":""}" onclick="setRole('painter')">Kaam karna hai (Painter)</button></div><input id="a_name" placeholder="Poora naam" autocomplete="name" value="${E(K.n||"")}">`:""}
+ <input id="a_id" placeholder="${reg?"Mobile number (10 digit)":"Mobile number / admin"}" inputmode="${reg?"numeric":"text"}" value="${E(K.i||"")}">
+ <div class="pw"><input id="a_pw" type="password" placeholder="Password" value="${E(K.p||"")}"><button type="button" id="eye" class="eye" onclick="eye()">👁</button></div>${reg?(S.role==="painter"?`<select id="a_skill"><option>Interior</option><option>Exterior</option><option>Texture / Design</option><option>Putty</option></select>`:`<input id="a_ref" placeholder="Referral code (optional)" value="${E(K.r||"")}">`):""}
+ <div class="err">${E(S.err)}</div>
+ <button class="btn" onclick="${reg?"doReg()":"doLogin()"}">${reg?"Account banayein":"Login"}</button></div>`;
+}
+async function doLogin(){
+ const id=$("a_id").value.trim(),pw=$("a_pw").value;
+ if(id==="admin"&&pw==="admin"){login({id:"admin",name:"Owner",admin:true});return}
+ const us=ls.get("rs_users",{}),u=us[id];
+ if(!u||u.h!==await sha(pw)){set({err:"Number ya password galat hai."});return}
+ S.ptab="jobs";login({id,name:u.name,role:u.role||"customer",ref:u.ref||""})
+}
+async function doReg(){
+ const name=$("a_name").value.trim(),id=$("a_id").value.trim(),pw=$("a_pw").value,role=S.role||"customer",ref=$("a_ref")?$("a_ref").value.trim():"",skill=$("a_skill")?$("a_skill").value:"Interior";
+ if(!name||!/^\d{10}$/.test(id)||pw.length<6){set({err:"Naam, 10 digit number aur kam se kam 6 akshar ka password bharein."});return}
+ const us0=ls.get("rs_users",{});if(us0[id]){set({err:"Ye number pehle se registered hai."});return}
+ S.pendReg={name,id,pw,role,ref,skill};S.otpT=Date.now();set({otp:true,err:""});
+}
+async function finishReg(){
+ const {name,id,pw,role,ref,skill}=S.pendReg,us=ls.get("rs_users",{});
+ us[id]={name,h:await sha(pw),role,ref};ls.set("rs_users",us);
+ if(role==="painter")ls.set("rs_w_"+id,{skill,avail:true,photos:[]});
+ S.ptab=role==="painter"?"me":"jobs";login({id,name,role,ref});
+ if(role==="painter")await wMerge({name,skill,avail:true,ts:Date.now()});else await cMerge({name,ref,ts:Date.now()});
+}
+function login(u){ls.set("rs_session",u);S.user=u;S.tab="home";S.err="";if(u.admin)watch();S.keep=null;S.fresh=false;S.welcome=u.name;setTimeout(()=>{S.welcome=null;soft()},1800);render();sync()}
+function logout(){ls.set("rs_session",null);S.user=null;S.fresh=true;S.sel=null;S.step=0;render()}
+/* ---------- CUSTOMER ---------- */
+function homeView(){
+ return `<div class="hero"><div style="opacity:.7">Namaste,</div><h1>${E(S.user.name)}</h1><div style="opacity:.8">Aaj kya karwana hai?</div></div>
+ <div class="pad"><div class="chips"><div class="chip on"><span>🖌️</span>Wall Paint</div><div class="chip off"><span>🪚</span>Carpenter</div><div class="chip off"><span>⚡</span>Electrician</div><div class="chip off"><span>📹</span>CCTV</div><div class="chip off"><span>🧱</span>PVC Panel</div></div>
+ <div class="mut">Baaki services jald aa rahi hain.</div>
+ <h2>Painters aapke paas</h2>${plist().length?"":`<div class="mut" style="margin-top:8px">Abhi koi painter list mein nahin hai. Jald hi jude jayenge.</div>`}
+ ${plist().map(p=>`<div class="item" onclick="showP('${E(p.id)}')">${p.pic?`<img class="av" src="${p.pic}" style="object-fit:cover">`:`<div class="av">${p.name[0]}</div>`}<div class="grow"><b>${p.name}</b> <span class="mut">⭐ ${p.rating}</span><div class="mut">${p.neu?"Naya painter · "+E(p.area):`${p.exp} saal · ${p.jobs} kaam · ${p.area}`}</div><div>${p.tags.map(t=>`<span class="pill">${t}</span>`).join("")}<span class="pill">✔ Verified</span></div></div>${p.busy?`<span class="pill">Busy</span>`:`<button class="btn sm" onclick="event.stopPropagation();pick('${E(p.id)}')">Book</button>`}</div>`).join("")}
+ <h2>Rate chart</h2><div class="card">${Object.entries(rates).map(([k,v])=>`<div class="item" style="padding:9px 0"><div class="grow">${k}</div><b>₹${v}/sq ft</b></div>`).join("")}</div></div>`;
+}
+function pick(id){set({sel:plist().find(p=>String(p.id)===String(id)),step:0,f:{type:Object.keys(rates)[0],sqft:500,slot:slots[0],date:"",addr:"",pay:"UPI"},err:""})}
+function bookView(){
+ const p=S.sel,f=S.f;
+ if(S.step===0)return `<div class="pad"><button class="btn sm alt" onclick="set({sel:null})">← Wapas</button>${p.pic?`<img class="pic" style="display:block;margin-top:12px;width:80px;height:80px" src="${p.pic}">`:""}<h1 style="margin-top:8px">${p.name}</h1><div class="mut">⭐ ${p.rating} · ${p.exp} saal ka anubhav</div>
+ <input id="b_addr" placeholder="Pura pata (address)" value="${E(f.addr)}">
+ <select id="b_type" onchange="calc()">${Object.keys(rates).map(r=>`<option ${r===f.type?"selected":""}>${r}</option>`).join("")}</select>
+ <input id="b_sqft" type="number" min="50" placeholder="Area (sq ft)" value="${f.sqft}" oninput="calc()">
+ <input id="b_date" type="date" value="${f.date}">
+ <select id="b_slot">${slots.map(s=>`<option ${s===f.slot?"selected":""}>${s}</option>`).join("")}</select>
+ <div class="card"><div class="mut">Fixed rate total</div><div class="big" id="tot"></div><div class="mut" id="brk"></div></div>
+ <div class="err">${E(S.err)}</div><button class="btn" onclick="toPay()">Aage badhein</button></div>`;
+ return `<div class="pad"><button class="btn sm alt" onclick="set({step:0})">← Peeche</button><h1 style="margin-top:12px">Payment</h1>
+ <div class="card"><div class="mut">${p.name} · ${E(f.type)} · ${f.sqft} sq ft</div><div class="big">${inr(f.total)}</div><div class="mut">${f.date} · ${f.slot}</div></div>
+ <select id="b_pay"><option>UPI (GPay / PhonePe / Paytm)</option><option>Kaam ke baad Cash</option></select>
+ <div class="mut" style="margin-top:10px">Payment abhi demo hai. Asli paisa nahin katega.</div>
+ <button class="btn" onclick="confirmB()">Booking confirm karein</button></div>`;
+}
+function calc(){const t=$("b_type"),s=$("b_sqft");if(!t||!s)return;const n=Math.max(0,+s.value||0),r=rates[t.value];$("tot").textContent=inr(n*r);$("brk").textContent=n+" sq ft × ₹"+r}
+function toPay(){
+ const f={addr:$("b_addr").value.trim(),type:$("b_type").value,sqft:+$("b_sqft").value,date:$("b_date").value,slot:$("b_slot").value};
+ if(!f.addr||!f.date||!f.sqft){set({f:{...S.f,...f},err:"Address, area aur date bharna zaroori hai."});return}
+ f.total=f.sqft*rates[f.type];S.f={...S.f,...f};set({step:1,err:""})
+}
+async function confirmB(){
+ const f=S.f,u=S.user,id="RS"+Date.now().toString().slice(-6);
+ const o={oid:id,painter:S.sel.name,cname:u.name,phone:u.id,addr:f.addr,type:f.type,sqft:f.sqft,total:f.total,date:f.date,slot:f.slot,pay:$("b_pay").value,status:"Pending",ref:u.ref||"",pic:ls.get("rs_pic_"+u.id,""),ts:Date.now()};
+ const mine=ls.get("rs_orders_"+u.id,[]);mine.unshift(o);ls.set("rs_orders_"+u.id,mine);
+ let saved=false;if(db&&uid)try{const d=db.doc("orders/"+uid),sn=await d.get(),l=((sn.data()||{}).list||[]);l.unshift(o);await d.set({list:l});saved=true}catch(e){}
+ if(db&&S.sel.uid)try{await db.doc("jobs/"+id).set({...o,painterUid:S.sel.uid})}catch(e){}
+ S.last={o,saved};set({sel:null,pv:null,step:0,tab:"orders"})
+}
+function wa(o,to){to=to||OWNER_WA;const t=`Naya booking ${o.oid}\nNaam: ${o.cname} (${o.phone})\nPainter: ${o.painter}\nKaam: ${o.type}, ${o.sqft} sq ft\nDate: ${o.date}, ${o.slot}\nPata: ${o.addr}\nTotal: ₹${o.total}`;return "https://wa.me/"+to+"?text="+encodeURIComponent(t)}
+function ordersView(){
+ const l=ls.get("rs_orders_"+S.user.id,[]);
+ const nb=S.last?`<div class="card" style="background:var(--pri);color:var(--on)"><b>✔ Booking ho gayi!</b><div style="opacity:.85;font-size:14px;margin-top:4px">${S.last.saved?"Owner ko order mil gaya hai.":"Owner ko pakka bhejne ke liye neeche WhatsApp dabayein."}</div><a class="btn sm" style="background:var(--ac);color:#fff;text-decoration:none" href="${wa(S.last.o)}" target="_blank" rel="noopener">Owner ko bhejein</a><a class="btn sm" style="background:var(--ac);color:#fff;text-decoration:none" href="${wa(S.last.o,pw(S.last.o.painter))}" target="_blank" rel="noopener">Painter ko bhejein</a></div>`:"";
+ return `<div class="pad"><h1>Meri Bookings</h1>${nb}${l.length?l.map(o=>`<div class="card"><div class="item" style="border:0;padding:0"><div class="grow"><b>${E(o.painter)}</b><div class="mut">${E(o.oid)} · ${E(o.date)} · ${E(o.slot)}</div></div><b>${inr(o.total)}</b></div><div class="mut" style="margin-top:6px">${E(o.type)} · ${o.sqft} sq ft</div>${ordExtra(o)}</div>`).join(""):`<div class="mut" style="margin-top:14px">Abhi koi booking nahin.</div>`}</div>`;
+}
+function meView(){const u=S.user;return `<div class="pad"><h1>Profile</h1>${picBlock()}<div class="card"><b>${E(u.name)}</b><div class="mut">${E(u.id)}</div>${u.ref?`<div class="mut">Referral: ${E(u.ref)}</div>`:""}</div><div class="card"><div class="mut">Kul bookings</div><div class="big">${ls.get("rs_orders_"+u.id,[]).length}</div></div><button class="btn alt" onclick="set({set:true})">⚙️ Settings</button><button class="btn alt" onclick="logout()">Logout</button></div>`}
+/* ---------- ADMIN ---------- */
+const stOf=o=>{if(o.status==="Cancelled")return "Cancelled";const j=(S.jobs||[]).find(x=>x.oid===o.oid);return j&&j.status&&j.status!=="Pending"?j.status:(o.status||"Pending")};
+function adminView(){
+ const L=S.allOrders,Pn=S.workers.filter(w=>!S.appr[w.phone]),at=S.at||"orders",ft=S.of||"all";
+ const rev=L.filter(o=>stOf(o)!=="Cancelled").reduce((x,o)=>x+(+o.total||0),0);
+ const cnt=k=>L.filter(o=>k==="all"||stOf(o)===k).length;
+ const OC=o=>{const st=stOf(o);return `<div class="oc ${E(st)}"><div class="item" style="border:0;padding:0">${avH(o.pic,o.cname)}<div class="grow"><b>${E(o.cname)}</b><div class="mut">${E(o.phone)}</div></div><span class="st ${E(st)}">${E(st)}</span></div>
+ <div style="margin-top:10px;font-weight:600">${E(o.type)} · ${o.sqft} sq ft</div><div class="mut">👷 ${E(o.painter)}</div><div class="mut">📅 ${E(o.date)} · ${E(o.slot)}</div><div class="mut">📍 ${E(o.addr)}</div>${o.ref?`<div class="mut">🎁 Ref: ${E(o.ref)}</div>`:""}
+ <div style="font-size:22px;font-weight:800;margin-top:8px">${inr(o.total)}</div>
+ <div class="abs"><button class="ab p" onclick="setSt('${E(o._id)}','Confirmed')">Confirm</button><button class="ab" onclick="setSt('${E(o._id)}','Done')">Kaam pura</button><button class="ab d" onclick="setSt('${E(o._id)}','Cancelled')">Cancel</button><a class="ab" href="tel:${E(o.phone)}">Call</a><a class="ab" target="_blank" rel="noopener" href="${wa(o,pw(o.painter))}">Painter WA</a></div></div>`};
+ const WC=w=>{const ok=S.appr[w.phone],c=ok?"Done":"Pending";return `<div class="oc ${c}"><div class="item" style="border:0;padding:0">${avH(w.pic,w.name)}<div class="grow"><b>${E(w.name)}</b><div class="mut">${E(w.phone)} · ${E(w.skill||"")}${w.city?" · "+E(w.city):""}</div></div><span class="st ${c}">${ok?"Approved":"Pending"}</span></div><div class="abs">${ok?`<button class="ab d" onclick="appr('${E(w.phone)}',0)">Hatayein</button>`:`<button class="ab p" onclick="appr('${E(w.phone)}',1)">Approve</button>`}<a class="ab" href="tel:${E(w.phone)}">Call</a></div></div>`};
+ const list=L.filter(o=>ft==="all"||stOf(o)===ft);
+ const row=(x,c,ic)=>`<div class="oc ${c}"><div class="item" style="border:0;padding:0">${avH(x.pic,x.name)}<div class="grow"><b>${E(x.name)}</b><div class="mut">${ic} ${E(x.phone)}${x.ref?" · Ref "+E(x.ref):""}${x.skill?" · "+E(x.skill):""}</div></div><span class="mut">${x.ts?new Date(x.ts).toLocaleDateString("en-IN"):""}</span></div></div>`;
+ const US=`<div class="stats" style="margin-top:14px"><div class="card"><div class="mut">Customers</div><div class="big">${S.cust}</div></div><div class="card"><div class="mut">Painters</div><div class="big">${S.workers.length}</div></div><div class="card"><div class="mut">Kul users</div><div class="big">${S.cust+S.workers.length}</div></div></div>`+[...(S.custs||[])].sort((a,b)=>(b.ts||0)-(a.ts||0)).map(c=>row(c,"Accepted","🧑")).join("")+[...S.workers].sort((a,b)=>(b.ts||0)-(a.ts||0)).map(w=>row(w,"Done","👷")).join("");
+ const body=at==="users"?US:at==="painters"?(S.workers.length?[...S.workers].sort((x,y)=>(!!S.appr[x.phone])-(!!S.appr[y.phone])).map(WC).join(""):`<div class="mut" style="margin-top:14px">Abhi koi painter request nahin.</div>`)
+ :(Pn.length?`<div class="card" onclick="set({at:'painters'})" style="background:#fff3e8;color:#7a3a00;cursor:pointer;margin-top:14px">🔔 <b>${Pn.length}</b> painter request baaki hain ›</div>`:"")
+ +`<div class="fl">${["all","Pending","Confirmed","Done","Cancelled"].map(k=>`<button class="${ft===k?"on":""}" onclick="set({of:'${k}'})"><span>${k==="all"?"Sab":k}</span> ${cnt(k)}</button>`).join("")}</div>`
+ +(list.length?list.map(OC).join(""):`<div class="mut" style="margin-top:14px">Abhi koi order nahin aaya.</div>`);
+ return `<div class="ahero"><div style="opacity:.8;font-size:14px">Namaste, Owner 👋</div><div style="opacity:.75;margin-top:16px;font-size:13px">Ab tak ki kamai</div><div style="font-size:38px;font-weight:800;letter-spacing:-1px">${inr(rev)}</div>
+ <div style="display:flex;gap:8px;margin-top:14px"><div class="glass"><div style="font-size:12px;opacity:.85">Orders</div><b style="font-size:20px">${L.length}</b></div><div class="glass" onclick="set({at:'users'})" style="cursor:pointer"><div style="font-size:12px;opacity:.85">Users</div><b style="font-size:20px">${S.cust+S.workers.length}</b></div><div class="glass"><div style="font-size:12px;opacity:.85">Painters</div><b style="font-size:20px">${S.workers.filter(w=>S.appr[w.phone]).length}</b></div></div>
+ <button class="ab" style="margin-top:14px;background:#ffffff26;border-color:#ffffff40;color:#fff" onclick="logout()">Logout</button></div>
+ <div class="pad">${db?"":`<div class="card mut">Live orders sirf tab dikhenge jab ye page aapke claude.ai account mein khula ho.</div>`}
+ <div class="tabs"><button class="${at==="orders"?"on":""}" onclick="set({at:'orders'})"><span>Orders</span></button><button class="${at==="painters"?"on":""}" onclick="set({at:'painters'})"><span>Painters</span>${Pn.length?`<span class="badge">${Pn.length}</span>`:""}</button><button class="${at==="users"?"on":""}" onclick="set({at:'users'})"><span>Users</span></button></div>
+ ${body}</div>`;
+}
+async function setSt(id,status){try{if(db)db.doc("jobs/"+id).update({status}).catch(()=>{});const o=S.allOrders.find(x=>x._id===id),d=db.doc("orders/"+o._uid),sn=await d.get(),l=(sn.data()||{}).list||[];l.forEach(x=>{if(x.oid===id)x.status=status});await d.set({list:l})}catch(e){alert("Update nahin ho paya.")}}
+render();
+</script>
+<script>
+(()=>{const em=id=>id==="admin"?ADMIN_EMAIL:id+"@mistri.local";
+ const bind=u=>{uid=u.id;uidP=Promise.resolve(uid);S.wa=0;S.wj=0;S.watching=0;watchAll()};
+ window.doLogin=async function(){const id=$("a_id").value.trim(),pw=$("a_pw").value;
+  const{data,error}=await sb.auth.signInWithPassword({email:em(id),password:pw});
+  if(error){set({err:"Number ya password galat hai."});return}
+  const{data:pr}=await sb.from("profiles").select("*").eq("id",data.user.id).single();bind(data.user);
+  const ad=pr&&pr.role==="admin";
+  login({id:ad?"admin":(pr&&pr.phone)||id,name:(pr&&pr.name)||"Owner",role:ad?"customer":(pr&&pr.role)||"customer",admin:ad})};
+ window.finishReg=async function(){const{name,id,pw,role,ref,skill}=S.pendReg;
+  const{data,error}=await sb.auth.signUp({email:em(id),password:pw,options:{data:{name,phone:id,role}}});
+  if(error||!data.user){set({otp:false,err:error?error.message:"Account nahin ban paya."});return}
+  if(!data.session){set({otp:false,err:"Supabase mein Confirm email band karein (guide dekhein)."});return}
+  bind(data.user);if(role==="painter")ls.set("rs_w_"+id,{skill,avail:true,photos:[]});
+  login({id,name,role,ref});
+  if(role==="painter")await wMerge({name,skill,avail:true,ts:Date.now()});else await cMerge({name,ref,ts:Date.now()})};
+ const lo=window.logout;window.logout=function(){sb.auth.signOut();lo()};
+ sb.auth.getSession().then(({data})=>{if(data.session){bind(data.session.user);if(S.user&&S.user.admin)watch()}else if(S.user){ls.set("rs_session",null);S.user=null;S.fresh=true;render()}});
+})();
+</script>
+</body>
+</html>
