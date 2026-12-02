@@ -68,6 +68,13 @@ nav .on{color:var(--acc)}
 .ab.p{background:var(--acc);border-color:var(--acc);color:#fff}.ab.d{color:#e11900}
 .fab.l{right:auto;left:10px}.stats{display:flex;gap:10px}.stats .card{flex:1;margin-top:8px}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1c1b3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mistri Mitra">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 </head>
 <body>
 <div id="app"></div>
@@ -436,5 +443,6 @@ render();
  sb.auth.getSession().then(({data})=>{if(data.session){bind(data.session.user);if(S.user&&S.user.admin)watch()}else if(S.user){ls.set("rs_session",null);S.user=null;S.fresh=true;render()}});
 })();
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
